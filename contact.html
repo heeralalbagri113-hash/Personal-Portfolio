@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Heera Lal Bagri">
+
+    <title>Contact | Heera Lal Bagri</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .contact-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .contact-heading h1 {
+            margin: 15px 0;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            display: block;
+            padding: 30px;
+            border: 1px solid var(--border-color, rgba(128,128,128,0.25));
+            border-radius: 18px;
+            background: var(--card-bg, rgba(128,128,128,0.06));
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-color, #7c5cff);
+        }
+
+        .contact-card:focus-visible {
+            outline: 3px solid var(--accent-color, #7c5cff);
+            outline-offset: 4px;
+        }
+
+        .contact-icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .contact-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+            opacity: 0.8;
+        }
+
+        .contact-card span {
+            display: inline-block;
+            font-weight: 600;
+            color: var(--accent-color, #7c5cff);
+        }
+
+        .contact-note {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 650px) {
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                Heera<span>.</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle"
+                        id="themeToggle"
+                        type="button"
+                        aria-label="Toggle theme">
+                    ☾
+                </button>
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Open menu">
+                    ☰
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Contact Section -->
+    <main>
+        <section class="section container">
+
+            <div class="section-heading contact-heading">
+                <span class="eyebrow">GET IN TOUCH</span>
+
+                <h1>
+                    Let's <span class="gradient-text">Connect.</span>
+                </h1>
+
+                <p>
+                    Have a question, opportunity, or idea?
+                    Feel free to contact me through any of
+                    the platforms below.
+                </p>
+            </div>
+
+            <div class="contact-cards">
+
+                <!-- Email -->
+                <a class="contact-card"
+                   href="https://mail.google.com/mail/?view=cm&fs=1&to=heeralalabgri113@gmail.com"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>heeralalabgri113@gmail.com</p>
+                    <span>Compose Email →</span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a class="contact-card"
+                   href="https://www.linkedin.com/in/heeralal-bagri-62128b3a2/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="contact-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with me professionally.</p>
+                    <span>Visit LinkedIn →</span>
+                </a>
+
+                <!-- GitHub -->
+                <a class="contact-card"
+                   href="https://github.com/heeralalbagri113-hash"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="contact-icon">💻</div>
+                    <h3>GitHub</h3>
+                    <p>Explore my programming projects.</p>
+                    <span>Visit GitHub →</span>
+                </a>
+
+                <!-- Instagram -->
+                <a class="contact-card"
+                   href="https://www.instagram.com/its_heera_hm/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="contact-icon">📸</div>
+                    <h3>Instagram</h3>
+                    <p>Connect with me on Instagram.</p>
+                    <span>Visit Instagram →</span>
+                </a>
+
+                <!-- Facebook -->
+                <a class="contact-card"
+                   href="https://www.facebook.com/share/153QkwoVMRg/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="contact-icon">📘</div>
+                    <h3>Facebook</h3>
+                    <p>Connect with me on Facebook.</p>
+                    <span>Visit Facebook →</span>
+                </a>
+
+            </div>
+
+            <p class="contact-note">
+                Thank you for visiting my portfolio!
+            </p>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <p>
+                © <span id="year"></span> Heera Lal Bagri.
+                All rights reserved.
+            </p>
+
+            <p>Designed with passion and curiosity.</p>
+
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
