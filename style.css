@@ -1132,3 +1132,175 @@ h1, h2, h3 {
         padding: 20px;
     }
 }
+
+/* =====================================================
+   CONSISTENCY FIXES: shared header + homepage components
+   These rules support the class names used by index.html
+   and contact.html while keeping the other pages intact.
+===================================================== */
+:root {
+    --bg: #10111b;
+    --surface: #191b29;
+    --surface-2: #222437;
+    --text: #f4f5ff;
+    --muted: #a5a9bd;
+    --line: #303348;
+    --accent: #9a8cff;
+}
+
+:root[data-theme="light"] {
+    --bg: #ffffff;
+    --surface: #f2f2f7;
+    --surface-2: #e7e7ef;
+    --text: #222235;
+    --muted: #626276;
+    --line: #ddddE8;
+    --accent: #7055d8;
+}
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+}
+body { font-family: "DM Sans", Inter, Arial, sans-serif; }
+header, main, section, footer { color: var(--text); }
+
+/* Both header naming systems now share one layout. */
+.site-header, .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.nav, .navbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+}
+.brand, .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+}
+.logo span { color: var(--accent); }
+.nav-links { align-items: center; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.theme-toggle, .menu-toggle {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+/* Homepage layout uses hero-buttons, info-grid and info-card. */
+.hero-buttons, .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+.hero-content > p { color: var(--muted); }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.info-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+.info-icon { font-size: 28px; }
+.info-card h3 { margin: 12px 0 6px; }
+.info-card p { margin: 0 0 5px; color: var(--text); }
+.info-card small { color: var(--muted); }
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+.skills-list span, .project-tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+.project-grid { align-items: stretch; }
+.project-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+.center-button { text-align: center; margin-top: 35px; }
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 25px;
+}
+.social-links a { color: var(--muted); font-weight: 600; }
+.social-links a:hover { color: var(--accent); }
+.profile-card { background: var(--surface); border-color: var(--line); color: var(--text); }
+.profile-card p { color: var(--muted); }
+.code-line { background: var(--surface-2); color: var(--text); }
+.cta-box { background: var(--surface); border: 1px solid var(--line); }
+.footer { background: var(--surface); border-top: 1px solid var(--line); }
+.footer-content, .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+.footer p { color: var(--muted); margin: 0; }
+
+/* Make legacy page components respect the selected theme. */
+.page-hero .lead, .about-copy p, .timeline-item p,
+.project-body p, .contact-card p, .note-text { color: var(--muted); }
+.section-muted { background: var(--surface); }
+.skill, .contact-form, .contact-card { background: var(--surface); border-color: var(--line); }
+.contact-card { color: var(--text); }
+input, textarea, select { background: var(--surface); color: var(--text); border-color: var(--line); }
+
+@media (max-width: 850px) {
+    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+    .nav, .navbar { min-height: 68px; }
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0 0 12px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+    .nav-links.open { display: flex; }
+    .hero { grid-template-columns: 1fr; gap: 20px; padding: 45px 0; }
+    .hero h1 { font-size: clamp(2.2rem, 10vw, 2.8rem); }
+    .hero-visual { height: 350px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .footer-content, .footer-inner { flex-direction: column; align-items: flex-start; }
+    .contact-cards { grid-template-columns: 1fr; }
+}
